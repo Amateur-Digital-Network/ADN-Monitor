@@ -95,7 +95,37 @@ export type GpsPoint = {
   comment: string;
   lat: number;
   lon: number;
+  /** APRS symbol, when the feed has one: table ("/", "\\" or an overlay) and code. */
+  symbolTable?: string;
+  symbol?: string;
+  /** Last time the position was heard (ISO 8601), when the feed has it as `heard_at`. */
+  heardAt?: string;
 };
+
+function aprsSymbol(entry: Record<string, unknown>): Pick<GpsPoint, 'symbolTable' | 'symbol'> {
+  const table = entry.symbol_table ?? entry.symbolTable;
+  const code = entry.symbol;
+  if (typeof table !== 'string' || typeof code !== 'string' || table.length !== 1 || code.length !== 1) {
+    return {};
+  }
+  return { symbolTable: table, symbol: code };
+}
+
+/** Above this a numeric `heard_at` is taken as milliseconds (seconds would be past year 5000). */
+const EPOCH_MS_FROM = 1e11;
+
+/**
+ * `heard_at` as an ISO 8601 string or a Unix epoch (seconds, or milliseconds).
+ * An out-of-range number is dropped instead of throwing, so one bad entry
+ * cannot empty the whole GPS layer.
+ */
+function heardAt(entry: Record<string, unknown>): Pick<GpsPoint, 'heardAt'> {
+  const heard = entry.heard_at;
+  if (typeof heard === 'string' && heard) return { heardAt: heard };
+  if (typeof heard !== 'number' || !Number.isFinite(heard)) return {};
+  const date = new Date(Math.abs(heard) >= EPOCH_MS_FROM ? heard : heard * 1000);
+  return Number.isNaN(date.getTime()) ? {} : { heardAt: date.toISOString() };
+}
 
 const ZERO_ISLAND = 0.0005;
 
@@ -245,7 +275,8 @@ type GeoJsonFeature = {
 
 /**
  * Optional external position feed (MAP.GPS_URL): GeoJSON points, a plain array
- * or ``{ stations: [...] }`` with lat/lon (or lng) plus an optional callsign.
+ * or ``{ stations: [...] }`` with lat/lon (or lng) plus an optional callsign; any of
+ * them may carry an APRS symbol (``symbol_table`` + ``symbol``) and ``heard_at``.
  */
 export function parseGpsFeed(data: unknown): GpsPoint[] {
   const points: GpsPoint[] = [];
@@ -259,6 +290,8 @@ export function parseGpsFeed(data: unknown): GpsPoint[] {
       comment: cleanText(entry.comment ?? entry.info ?? entry.status ?? ''),
       lat,
       lon,
+      ...aprsSymbol(entry),
+      ...heardAt(entry),
     });
   };
 
@@ -285,6 +318,8 @@ export function parseGpsFeed(data: unknown): GpsPoint[] {
         comment: cleanText(properties.comment ?? properties.info ?? properties.status ?? ''),
         lat,
         lon,
+        ...aprsSymbol(properties),
+        ...heardAt(properties),
       });
     });
     return points;
