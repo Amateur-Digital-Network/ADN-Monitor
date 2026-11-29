@@ -1,6 +1,6 @@
 # ADN Systems Monitor
 
-**Versión 2.7.0** — emparejado con **adn-server 2.7.0** (report v2 slim wire + HELLO JSON).
+**Versión 2.8.0** — emparejado con **adn-server 2.7.0** (report v2 slim wire + HELLO JSON).
 
 Dashboard para redes ADN: proceso **FastAPI** unificado (REST + WebSocket + ingest de informes), frontend React y MySQL opcional para self-service y Last Heard.
 

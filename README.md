@@ -1,6 +1,6 @@
 # ADN Systems Monitor
 
-**Version 2.7.0** — pairs with **adn-server 2.7.0** (report v2 slim wire + JSON HELLO).
+**Version 2.8.0** — pairs with **adn-server 2.7.0** (report v2 slim wire + JSON HELLO).
 
 Releases are cut from **`master`** (merge `develop` → `master` when ready; semver from commit history since last tag).
 

@@ -4,6 +4,50 @@ All notable changes to **adn-monitor** (monitor + dashboard) are documented here
 
 <!-- version list -->
 
+## v2.8.0 (2026-11-29)
+
+### Bug Fixes
+
+- Name the monitor and its version in the User-Agent of every request
+  ([`6da6f76`](https://github.com/Amateur-Digital-Network/ADN-Monitor/commit/6da6f768465ec1781c4d6626455560c06c727d5a))
+
+- **map**: Heard_at out of the Date range no longer empties the GPS layer
+  ([`788457c`](https://github.com/Amateur-Digital-Network/ADN-Monitor/commit/788457cd5fc4e1512ebbeda4251b0749713a898a))
+
+- **map**: Review of APRS symbols on the GPS layer
+  ([`6740e2c`](https://github.com/Amateur-Digital-Network/ADN-Monitor/commit/6740e2cae10cb757305168b8f25bfcfa91fe046a))
+
+- **self-service**: Accept re-saving unchanged options
+  ([`0657558`](https://github.com/Amateur-Digital-Network/ADN-Monitor/commit/065755895b90c852250761a73026033a8bd19afd))
+
+- **self-service**: Cap options at the Clients column width
+  ([`537f0d0`](https://github.com/Amateur-Digital-Network/ADN-Monitor/commit/537f0d06d5816a56ed9dcbfc17936e0a5517c528))
+
+### Continuous Integration
+
+- Actions on Node 24
+  ([`7349b21`](https://github.com/Amateur-Digital-Network/ADN-Monitor/commit/7349b21cb1eb7b883ac774259e05f1738421d6e6))
+
+- **docker**: Build and push the Docker image (develop, releases)
+  ([`27544e4`](https://github.com/Amateur-Digital-Network/ADN-Monitor/commit/27544e4ab2cde94a93aad21e2fd3b9589694386c))
+
+- **docker**: Build the exact commit
+  ([`ed6aa97`](https://github.com/Amateur-Digital-Network/ADN-Monitor/commit/ed6aa97c0bf2b4debb87787773a4900d19a2748b))
+
+### Documentation
+
+- Install with ADN-Install and choose the version (stable, develop, X.Y.Z)
+  ([`b18155c`](https://github.com/Amateur-Digital-Network/ADN-Monitor/commit/b18155c81ef7da9eb522acba19692b664eb8110d))
+
+- README mentions version 2.7.0
+  ([`7670df4`](https://github.com/Amateur-Digital-Network/ADN-Monitor/commit/7670df45f8ecb0137e0f9d4f187144c4cad28aaa))
+
+### Features
+
+- **map**: APRS symbols and aprs.fi link for GPS feed stations
+  ([`138fd44`](https://github.com/Amateur-Digital-Network/ADN-Monitor/commit/138fd4474c9e091504ffbbaf3ee0b2ab104066d4))
+
+
 ## v2.7.0 (2026-11-18)
 
 ### Bug Fixes
