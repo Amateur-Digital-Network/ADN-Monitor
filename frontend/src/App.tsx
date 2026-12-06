@@ -293,16 +293,18 @@ function App() {
                   {t('self_service', { defaultValue: 'Self-service' })}
                 </Button>
               )}
-              <Button
-                color="inherit"
-                component="a"
-                href="https://selfcare.adn.systems/"
-                target="_blank"
-                rel="noopener noreferrer"
-                sx={{ fontWeight: 500 }}
-              >
-                {t('selfcare', { defaultValue: 'SelfCare' })}
-              </Button>
+              {dashboard.showSelfCare && (
+                <Button
+                  color="inherit"
+                  component="a"
+                  href="https://selfcare.adn.systems/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  sx={{ fontWeight: 500 }}
+                >
+                  {t('selfcare', { defaultValue: 'SelfCare' })}
+                </Button>
+              )}
               <Button color="inherit" onClick={(e) => setInfoAnchor(e.currentTarget)}>
                 {t('nav_info', { defaultValue: 'Info' })}
               </Button>
@@ -372,15 +374,17 @@ function App() {
               {t('self_service', { defaultValue: 'Self-service' })}
             </MenuItem>
           )}
-          <MenuItem
-            component="a"
-            href="https://selfcare.adn.systems/"
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => setAnchorEl(null)}
-          >
-            {t('selfcare', { defaultValue: 'SelfCare' })}
-          </MenuItem>
+          {dashboard.showSelfCare && (
+            <MenuItem
+              component="a"
+              href="https://selfcare.adn.systems/"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setAnchorEl(null)}
+            >
+              {t('selfcare', { defaultValue: 'SelfCare' })}
+            </MenuItem>
+          )}
           <MenuItem component={Link} to="/help" onClick={() => setAnchorEl(null)}>
             {t('nav_help_faq', { defaultValue: 'FAQ' })}
           </MenuItem>
