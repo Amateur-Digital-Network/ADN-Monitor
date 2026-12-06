@@ -114,8 +114,10 @@ type DashboardConfig = {
   monitorVersion: string | null;
   language: string;
   background: boolean;
-  /** Show/hide local Self-service nav item only. SelfCare link is always in header (hardcoded). */
+  /** Show/hide local Self-service nav item only. */
   selfService: boolean;
+  /** Show the SelfCare link (selfcare.adn.systems) in the header. SHOW_SELFCARE in adn-monitor.yaml DASHBOARD. */
+  showSelfCare: boolean;
   /** Show Console page in Info menu (call start/end messages). Set show_console in adn-monitor.yaml DASHBOARD. */
   showConsole: boolean;
   /** Footer links: same structure as nav_links items (name + url) */
@@ -134,6 +136,7 @@ const defaultConfig: DashboardConfig = {
   language: getDefaultLanguage(),
   background: false,
   selfService: false,
+  showSelfCare: true,
   showConsole: false,
   footer: [],
   news: [],
@@ -226,6 +229,7 @@ export function DashboardConfigProvider({ children }: { children: React.ReactNod
           language?: string;
           background?: boolean;
           selfService?: boolean;
+          showSelfCare?: boolean;
           showConsole?: boolean;
           footer?: NavLinkItem[];
           news?: NavLinkItem[];
@@ -252,6 +256,7 @@ export function DashboardConfigProvider({ children }: { children: React.ReactNod
           language: resolvedLang,
           background: Boolean(data.background),
           selfService: Boolean(data.selfService),
+          showSelfCare: data.showSelfCare !== false,
           showConsole: Boolean(data.showConsole),
           footer,
           news,

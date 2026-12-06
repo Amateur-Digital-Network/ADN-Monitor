@@ -75,7 +75,15 @@ def test_dashboard_config_endpoint():
     assert body["monitorVersion"]
     assert body["language"] == "es"
     assert body["selfService"] is True
+    assert body["showSelfCare"] is True, "shown unless SHOW_SELFCARE is false"
     assert body["navLinks"]["items"][0]["name"] == "ADN"
+
+
+def test_dashboard_config_hides_the_selfcare_link():
+    cfg = _sample_config()
+    cfg["DASHBOARD"] = {"SHOW_SELFCARE": False}
+    body = TestClient(create_app(cfg)).get("/api/config/dashboard").json()
+    assert body["showSelfCare"] is False
 
 
 def test_health_unchanged_for_mqtt_ingest_config():
