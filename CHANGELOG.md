@@ -4,6 +4,27 @@ All notable changes to **adn-monitor** (monitor + dashboard) are documented here
 
 <!-- version list -->
 
+## v2.8.1 (2026-12-26)
+
+### Bug Fixes
+
+- **dashboard**: SHOW_SELFCARE to hide the SelfCare link
+  ([`2289a8e`](https://github.com/Amateur-Digital-Network/ADN-Monitor/commit/2289a8eb6d9fe335b619388bc8e0193007b09170))
+
+- **monitor**: Replace MySQL connections the server closed
+  ([`3e18741`](https://github.com/Amateur-Digital-Network/ADN-Monitor/commit/3e18741f82549960a314ddbeb6061b56d9423df8))
+
+### Continuous Integration
+
+- **docker**: Release images build the release commit
+  ([`f11de6b`](https://github.com/Amateur-Digital-Network/ADN-Monitor/commit/f11de6b3eeacac0285e264a6668f26d77551ad76))
+
+### Documentation
+
+- **readme**: Drop the paired server version and the v2 highlights
+  ([`d7e284f`](https://github.com/Amateur-Digital-Network/ADN-Monitor/commit/d7e284f87d3ac53f1b37836e2554841b6f259469))
+
+
 ## v2.8.0 (2026-11-29)
 
 ### Bug Fixes

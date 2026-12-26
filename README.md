@@ -1,6 +1,6 @@
 # ADN Systems Monitor
 
-**Version 2.8.0**
+**Version 2.8.1**
 
 Releases are cut from **`master`** (merge `develop` → `master` when ready; semver from commit history since last tag).
 

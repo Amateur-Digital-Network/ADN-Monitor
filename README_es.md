@@ -1,6 +1,6 @@
 # ADN Systems Monitor
 
-**Versión 2.8.0**
+**Versión 2.8.1**
 
 Dashboard para redes ADN: proceso **FastAPI** unificado (REST + WebSocket + ingest de informes), frontend React y MySQL opcional para self-service y Last Heard.
 
