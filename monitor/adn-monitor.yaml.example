@@ -127,6 +127,9 @@ DASHBOARD:
   # Self-service (local): show/hide the "Self-service" nav item (local server).
   SELF_SERVICE: true
 
+  # SelfCare: show/hide the "SelfCare" link (selfcare.adn.systems) in the header and mobile menu.
+  SHOW_SELFCARE: true
+
   # Console: show Console page in Info menu (call start/end messages). Set to true to enable.
   SHOW_CONSOLE: false
 

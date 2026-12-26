@@ -1,10 +1,8 @@
 # ADN Systems Monitor
 
-**Versión 2.8.0** — emparejado con **adn-server 2.7.0** (report v2 slim wire + HELLO JSON).
+**Versión 2.8.0**
 
 Dashboard para redes ADN: proceso **FastAPI** unificado (REST + WebSocket + ingest de informes), frontend React y MySQL opcional para self-service y Last Heard.
-
-**Novedades v2:** se eliminaron **`backend/`** (PHP) y **`proxy/`** (proxy UDP standalone) de este repositorio. Self-service, auth y la API del dashboard viven en **`monitor/monitor.py`**. El fan-in UDP de hotspots usa **`PROXY`** integrado en **adn-server**. El monitor ingiere **report v2** `dashboard_state` desde new-adn-server; **adn-dmr-server** legacy sigue funcionando cuando no hay HELLO (fallback pickle/CSV).
 
 ---
 
@@ -182,7 +180,7 @@ sudo nginx -t && sudo systemctl reload nginx
 2. `adn-monitor.yaml` y `.env` configurados; **ADN_CONFIG_PATH** definido.
 3. `npm run build` en `frontend/`; Nginx sirve `frontend/dist/`.
 4. `monitor.py` en ejecución (systemd); Nginx hace proxy de `/api` y `/ws` a `LISTEN_PORT`.
-5. **adn-server** **2.7.0** (report v2 slim wire + HELLO JSON; actualiza/reinicia si el footer muestra una versión antigua del servidor).
+5. **adn-server** con report v2 (slim wire + HELLO JSON); actualízalo o reinícialo si el footer muestra una versión antigua del servidor.
 
 ---
 

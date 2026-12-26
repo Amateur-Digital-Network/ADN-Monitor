@@ -251,6 +251,9 @@ def build_dashboard_config(config: dict[str, Any]) -> dict[str, Any]:
         "selfService": _bool(
             dashboard.get("SELF_SERVICE") if "SELF_SERVICE" in dashboard else dashboard.get("self_service", False)
         ),
+        "showSelfCare": _bool(
+            dashboard.get("SHOW_SELFCARE") if "SHOW_SELFCARE" in dashboard else dashboard.get("show_selfcare", True)
+        ),
         "showConsole": _bool(
             dashboard.get("SHOW_CONSOLE") if "SHOW_CONSOLE" in dashboard else dashboard.get("show_console", False)
         ),
