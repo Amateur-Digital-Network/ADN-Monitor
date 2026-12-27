@@ -220,6 +220,9 @@ export function MasterPeerCards({ masters, filter, tableKey, showEmptyMasters, s
                   <QrzLink callsign={String(p.CALLSIGN ?? peerId)}>{String(p.CALLSIGN ?? peerId)}</QrzLink>
                 </Typography>
                 <Chip size="small" label={peerId} sx={{ mt: 0.5 }} />
+                {p.IPV6 === true && (
+                  <Chip size="small" variant="outlined" color="info" label="IPv6" sx={{ mt: 0.5, ml: 0.5 }} />
+                )}
                 {p.LOCATION ? (
                   <Typography variant="caption" color="text.secondary" display="block" sx={{ mt: 0.5 }}>
                     {String(p.LOCATION)}
