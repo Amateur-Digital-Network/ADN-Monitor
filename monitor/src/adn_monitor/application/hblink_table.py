@@ -87,6 +87,11 @@ def _decode_slots(slots: Any) -> str:
     return "Simplex"
 
 
+def _is_ipv6(host: str) -> bool:
+    # ::ffff:1.2.3.4 is an IPv4 client of a server listening on "::".
+    return ":" in host and not host.startswith("::ffff:")
+
+
 def add_hb_peer(
     peer_conf: dict,
     ctable_loc: dict,
@@ -110,8 +115,9 @@ def add_hb_peer(
     peer["CONNECTION"] = peer_conf.get("CONNECTION", "")
     peer["CONNECTED"] = time_str_fn(peer_conf.get("CONNECTED", 0), "since")
     _apply_connected_since(peer, peer_conf, include=include_connected_since)
-    peer["IP"] = peer_conf.get("IP", "")
-    peer["PORT"] = peer_conf.get("PORT", "")
+    # Every visitor gets this table: the hotspot's address stays out of it.
+    if _is_ipv6(str(peer_conf.get("IP", ""))):
+        peer["IPV6"] = True
     if peer_conf.get("RF_MODE") in ("simplex", "duplex"):
         peer["RF_MODE"] = str(peer_conf["RF_MODE"])
     if is_odtp_terminal(peer_conf):

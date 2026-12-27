@@ -187,6 +187,7 @@ export default function Systems() {
               <Typography component="span" variant="body2" color="text.secondary" sx={{ whiteSpace: 'nowrap' }}>
                 <ConnectedTime cellKey={masterPeerKey(masterName, String(peerId))} fallback={String(p.CONNECTED ?? '—')} />
               </Typography>
+              {p.IPV6 === true && <Chip size="small" variant="outlined" color="info" label="IPv6" sx={{ ml: 0.75 }} />}
             </TableCell>
             <TableCell align="center" sx={colSlotCell}>
               <Chip size="small" label="TS1" color={chipColor1} />

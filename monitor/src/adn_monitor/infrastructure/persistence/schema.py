@@ -47,7 +47,7 @@ _CREATE_DDL: tuple[str, ...] = (
         int_id INT UNIQUE PRIMARY KEY NOT NULL,
         dmr_id TINYBLOB NOT NULL,
         callsign VARCHAR(10) NOT NULL,
-        host VARCHAR(15),
+        host VARCHAR(45),
         options VARCHAR(300),
         opt_rcvd TINYINT(1) DEFAULT False NOT NULL,
         mode TINYINT(1) DEFAULT 4 NOT NULL,
@@ -200,6 +200,11 @@ def apply_migrations(cursor: Any) -> None:
                     "ADD INDEX idx_need_reload_peer (need_reload, int_id, system_name)"
                 )
         _mark_migration(cursor, "006_peer_dynamic_tgs_need_reload")
+
+    if not _migration_applied(cursor, "007_clients_host_ipv6"):
+        if _table_exists(cursor, "Clients"):
+            cursor.execute("ALTER TABLE Clients MODIFY COLUMN host VARCHAR(45)")
+        _mark_migration(cursor, "007_clients_host_ipv6")
 
     cleanup_staging_tables(cursor)
 

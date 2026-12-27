@@ -69,3 +69,18 @@ def test_cleanup_drops_staging():
     cleanup_staging_tables(cur)
     drops = [c[0][0] for c in cur.execute.call_args_list if "DROP TABLE" in c[0][0]]
     assert any("talkgroup_ids_import" in d for d in drops)
+
+
+def test_migration_007_widens_host_for_ipv6_once():
+    def alters(applied):
+        cur = MagicMock()
+        last = {}
+        cur.execute.side_effect = lambda sql, params=(): last.update(sql=sql, params=params)
+        cur.fetchone.side_effect = lambda: (
+            (1,) if "schema_migrations" not in last["sql"] or last["params"][0] in applied else None
+        )
+        apply_migrations(cur)
+        return [c[0][0] for c in cur.execute.call_args_list if "COLUMN host" in c[0][0]]
+
+    assert alters(set()) == ["ALTER TABLE Clients MODIFY COLUMN host VARCHAR(45)"]
+    assert alters({"007_clients_host_ipv6"}) == []
