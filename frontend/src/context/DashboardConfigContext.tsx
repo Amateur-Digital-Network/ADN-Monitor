@@ -25,6 +25,7 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { getLanguageCookie, setLanguageCookie, SUPPORTED_LANGUAGE_CODES } from '../i18n';
+import type { PluginManifest } from '../plugins/definition';
 
 const getAliasesBase = (): string =>
   (typeof import.meta !== 'undefined' && import.meta.env?.VITE_ALIASES_BASE_URL) || 'https://adn.systems/files';
@@ -128,6 +129,8 @@ type DashboardConfig = {
   aliases: AliasesConfig;
   apiBase: string;
   map: MapConfig;
+  /** null until the monitor answers. */
+  plugins: PluginManifest[] | null;
 };
 
 const defaultConfig: DashboardConfig = {
@@ -144,6 +147,7 @@ const defaultConfig: DashboardConfig = {
   aliases: defaultAliases,
   apiBase: '',
   map: defaultMapConfig,
+  plugins: null,
 };
 
 const DashboardConfigContext = createContext<DashboardConfig>(defaultConfig);
@@ -235,6 +239,7 @@ export function DashboardConfigProvider({ children }: { children: React.ReactNod
           news?: NavLinkItem[];
           navLinks?: { name?: string; items?: NavLinkItem[] };
           map?: Partial<MapConfig>;
+          plugins?: PluginManifest[];
         }) => {
         const rawConfigLang = (data.language ?? getDefaultLanguage()).split(/[-_]/)[0]?.toLowerCase() || 'en';
         const resolvedLang = resolveDefaultLanguage(rawConfigLang);
@@ -264,6 +269,7 @@ export function DashboardConfigProvider({ children }: { children: React.ReactNod
           apiBase,
           aliases: defaultAliases,
           map: mergeMapConfig(data.map),
+          plugins: data.plugins ?? [],
         });
         const cookieLang = getLanguageCookie();
         if (cookieLang && SUPPORTED_LANGUAGE_CODES.includes(cookieLang as (typeof SUPPORTED_LANGUAGE_CODES)[number])) {
@@ -282,6 +288,7 @@ export function DashboardConfigProvider({ children }: { children: React.ReactNod
           ...defaultConfig,
           apiBase,
           title: defaultConfig.title,
+          plugins: [],
         });
       });
   }, [i18n, apiBase]);

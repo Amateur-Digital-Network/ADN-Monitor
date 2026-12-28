@@ -66,6 +66,9 @@ const SelfService = lazy(() => import('./pages/SelfService'));
 const Help = lazy(() => import('./pages/Help'));
 const RadioManual = lazy(() => import('./pages/RadioManual'));
 import { useDashboardConfig } from './context/DashboardConfigContext';
+import { localize, pagePath } from './plugins/definition';
+import { usePlugins } from './plugins/PluginsContext';
+import { PluginPageRoute, WithPanels } from './plugins/PluginViews';
 
 const LANGUAGES = [
   { code: 'en', label: 'English' },
@@ -90,6 +93,13 @@ const LANGUAGES = [
 function App() {
   const { t, i18n } = useTranslation();
   const dashboard = useDashboardConfig();
+  const { plugins } = usePlugins();
+  const pluginPages = plugins.flatMap((plugin) =>
+    plugin.pages.map((page) => ({
+      path: pagePath(plugin.name, page.id),
+      title: localize(page.title, i18n.language.split(/[-_]/)[0]),
+    })),
+  );
   const navigate = useNavigate();
   const [darkMode, setDarkMode] = useState(() => {
     const saved = localStorage.getItem('mode');
@@ -99,6 +109,7 @@ function App() {
   const [infoAnchor, setInfoAnchor] = useState<null | HTMLElement>(null);
   const [linksAnchor, setLinksAnchor] = useState<null | HTMLElement>(null);
   const [helpAnchor, setHelpAnchor] = useState<null | HTMLElement>(null);
+  const [pluginsAnchor, setPluginsAnchor] = useState<null | HTMLElement>(null);
   const [uiZoom, setUiZoom] = useState(() => getUiZoom());
 
   const theme = useMemo(
@@ -305,6 +316,16 @@ function App() {
                   {t('selfcare', { defaultValue: 'SelfCare' })}
                 </Button>
               )}
+              {pluginPages.length === 1 && (
+                <Button color="inherit" component={Link} to={pluginPages[0].path}>
+                  {pluginPages[0].title}
+                </Button>
+              )}
+              {pluginPages.length > 1 && (
+                <Button color="inherit" onClick={(e) => setPluginsAnchor(e.currentTarget)}>
+                  {t('nav_plugins', { defaultValue: 'More' })}
+                </Button>
+              )}
               <Button color="inherit" onClick={(e) => setInfoAnchor(e.currentTarget)}>
                 {t('nav_info', { defaultValue: 'Info' })}
               </Button>
@@ -385,6 +406,11 @@ function App() {
               {t('selfcare', { defaultValue: 'SelfCare' })}
             </MenuItem>
           )}
+          {pluginPages.map(({ path, title }) => (
+            <MenuItem key={path} component={Link} to={path} onClick={() => setAnchorEl(null)}>
+              {title}
+            </MenuItem>
+          ))}
           <MenuItem component={Link} to="/help" onClick={() => setAnchorEl(null)}>
             {t('nav_help_faq', { defaultValue: 'FAQ' })}
           </MenuItem>
@@ -454,6 +480,14 @@ function App() {
               }}
             >
               {label}
+            </MenuItem>
+          ))}
+        </Menu>
+
+        <Menu anchorEl={pluginsAnchor} open={Boolean(pluginsAnchor)} onClose={() => setPluginsAnchor(null)}>
+          {pluginPages.map(({ path, title }) => (
+            <MenuItem key={path} component={Link} to={path} onClick={() => setPluginsAnchor(null)}>
+              {title}
             </MenuItem>
           ))}
         </Menu>
@@ -561,26 +595,29 @@ function App() {
             maxWidth="xl"
           >
             <NewsMarquee />
-            <Suspense fallback={<Box sx={{ display: 'flex', justifyContent: 'center', py: 4 }}><CircularProgress /></Box>}>
-              <Routes>
-                <Route path="/" element={<Dashboard />} />
-                <Route path="/systems" element={<Systems />} />
-                <Route path="/map" element={<Navigate to="/systems" replace />} />
-                <Route path="/systemstg" element={<Navigate to="/systems" replace />} />
-                <Route path="/openbridge" element={<OpenBridge />} />
-                <Route path="/toptg" element={<TopTg />} />
-                <Route path="/lastheard" element={<LastHeardLog />} />
-                <Route path="/console" element={<Console />} />
-                <Route path="/calc" element={<Calc />} />
-                <Route path="/wwtg" element={<TgList />} />
-                <Route path="/serverstatus" element={<WorldServersStatus />} />
-                <Route path="/wwbridges" element={<Navigate to="/serverstatus" replace />} />
-                <Route path="/login" element={<Login />} />
-                <Route path="/self-service" element={<SelfService />} />
-                <Route path="/help" element={<Help />} />
-                <Route path="/manual" element={<RadioManual />} />
-              </Routes>
-            </Suspense>
+            <WithPanels area="all">
+              <Suspense fallback={<Box sx={{ display: 'flex', justifyContent: 'center', py: 4 }}><CircularProgress /></Box>}>
+                <Routes>
+                  <Route path="/" element={<WithPanels area="dashboard"><Dashboard /></WithPanels>} />
+                  <Route path="/systems" element={<WithPanels area="systems"><Systems /></WithPanels>} />
+                  <Route path="/map" element={<Navigate to="/systems" replace />} />
+                  <Route path="/systemstg" element={<Navigate to="/systems" replace />} />
+                  <Route path="/openbridge" element={<WithPanels area="openbridge"><OpenBridge /></WithPanels>} />
+                  <Route path="/toptg" element={<WithPanels area="toptg"><TopTg /></WithPanels>} />
+                  <Route path="/lastheard" element={<WithPanels area="lastheard"><LastHeardLog /></WithPanels>} />
+                  <Route path="/console" element={<Console />} />
+                  <Route path="/calc" element={<Calc />} />
+                  <Route path="/wwtg" element={<TgList />} />
+                  <Route path="/serverstatus" element={<WorldServersStatus />} />
+                  <Route path="/wwbridges" element={<Navigate to="/serverstatus" replace />} />
+                  <Route path="/login" element={<Login />} />
+                  <Route path="/self-service" element={<SelfService />} />
+                  <Route path="/help" element={<Help />} />
+                  <Route path="/plugins/:plugin/:page" element={<PluginPageRoute />} />
+                  <Route path="/manual" element={<RadioManual />} />
+                </Routes>
+              </Suspense>
+            </WithPanels>
           </Container>
           <Footer />
         </Box>

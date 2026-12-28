@@ -75,4 +75,6 @@ class DashboardConfigSource:
 
 @router.get("/api/config/dashboard")
 async def dashboard_config(request: Request) -> dict:
-    return request.app.state.dashboard_config.current()
+    state = request.app.state
+    plugins = [plugin.manifest() for plugin in state.plugins.enabled()]
+    return {**state.dashboard_config.current(), "plugins": plugins}

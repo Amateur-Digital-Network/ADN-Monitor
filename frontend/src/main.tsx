@@ -27,6 +27,7 @@ import ReactDOM from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 import App from './App';
 import { DashboardConfigProvider } from './context/DashboardConfigContext';
+import { PluginsProvider } from './plugins/PluginsContext';
 import './i18n';
 import './index.css';
 import { initUiZoom } from './utils/uiZoom';
@@ -37,7 +38,9 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
     <BrowserRouter>
       <DashboardConfigProvider>
-        <App />
+        <PluginsProvider>
+          <App />
+        </PluginsProvider>
       </DashboardConfigProvider>
     </BrowserRouter>
   </React.StrictMode>

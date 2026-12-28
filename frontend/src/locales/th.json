@@ -16,6 +16,8 @@
   "ui_zoom_in": "ซูมเข้า",
   "ui_zoom_out": "ซูมออก",
   "nav_links": "ลิงก์",
+  "nav_plugins": "เพิ่มเติม",
+  "plugin_unavailable": "หน้านี้ไม่พร้อมใช้งาน",
   "selfcare": "SelfCare",
   "help_title": "ความช่วยเหลือ",
   "help_subtitle": "SelfCare, talkgroups, OPTIONS, Talker Alias และการตั้งค่า hotspot — คำถามที่พบบ่อย",
