@@ -10,15 +10,19 @@
 from __future__ import annotations
 
 import argparse
+import logging
 import os
+import signal
 import sys
 from pathlib import Path
 
 from adn_monitor import __version__
 from adn_monitor.domain import is_fail
-from adn_monitor.infrastructure import create_logger, load_config
+from adn_monitor.infrastructure import create_logger, load_config, reopen_file_handlers
 from adn_monitor.infrastructure.env_loader import load_project_env
 from adn_monitor.infrastructure.fastapi import create_app
+
+logger = logging.getLogger(__name__)
 
 
 def _monitor_dir() -> Path:
@@ -47,6 +51,10 @@ def _default_config_path() -> str:
     return str(monitor_dir / "adn-monitor.yaml")
 
 
+def _reopen_logs(_signum: int, _frame: object) -> None:
+    logger.info("(LOGGER) Reopened %s file log handler(s) after SIGUSR2", reopen_file_handlers())
+
+
 def main() -> None:
     load_project_env(_monitor_dir())
 
@@ -65,6 +73,8 @@ def main() -> None:
 
     log_conf = config.get("LOG", {})
     create_logger(log_conf)
+    # logrotate sends it after moving the file away; unhandled, it kills the process.
+    signal.signal(signal.SIGUSR2, _reopen_logs)
 
     app_conf = config.get("APP", {})
     host = args.host if args.host is not None else app_conf.get("LISTEN_HOST", "")
