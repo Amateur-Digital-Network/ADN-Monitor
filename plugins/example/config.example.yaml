@@ -1,0 +1,20 @@
+# Copy to config.yaml to enable the plugin: cp config.example.yaml config.yaml
+enabled: true
+
+# Pages and panels that need no JavaScript: your own HTML, or another site.
+# Guide: plugins/README.md
+pages:
+  - id: notice
+    title: { en: "Notice", es: "Aviso" }
+    html: notice.html          # a file in web/
+
+# panels:
+#   - slot: dashboard.bottom
+#     embed: "https://www.openstreetmap.org/export/embed.html?bbox=-76,-45,-66,-17"
+#     height: 400              # pixels
+
+# Settings for web/index.js.
+# Like pages and panels, they are sent to every visitor's browser: never put secrets here.
+web:
+  # How many calls the panel at the top of the Dashboard lists.
+  max_calls: 5

@@ -16,6 +16,8 @@
   "ui_zoom_in": "Suumi sisse",
   "ui_zoom_out": "Suumi välja",
   "nav_links": "Lingid",
+  "nav_plugins": "Veel",
+  "plugin_unavailable": "See leht pole saadaval",
   "selfcare": "SelfCare",
   "help_title": "Abi",
   "help_subtitle": "SelfCare, talkgroups, OPTIONS, Talker Alias ja hotspoti seadistus — korduma kippuvad küsimused.",

@@ -17,6 +17,15 @@ frontend/.env
 monitor/adn-monitor.yaml
 
 # -----------------------------------------------------------------------------
+# Drop-in plugins: each install keeps its own; only the guide and the example are versioned
+# -----------------------------------------------------------------------------
+plugins/*
+!plugins/README.md
+!plugins/README_es.md
+!plugins/example/
+plugins/example/config.yaml
+
+# -----------------------------------------------------------------------------
 # Node
 # -----------------------------------------------------------------------------
 node_modules/

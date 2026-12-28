@@ -1,0 +1,11 @@
+.example-box {
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  color: var(--adn-text);
+  background: var(--adn-paper);
+  border: 1px solid var(--adn-divider);
+  border-radius: 12px;
+}
+.example-box h3 { margin: 0 0 8px; color: var(--adn-primary); }
+.example-box ul { margin: 0; padding-left: 20px; }
+.example-empty { color: var(--adn-text-secondary); }

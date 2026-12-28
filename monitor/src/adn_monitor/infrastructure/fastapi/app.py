@@ -28,20 +28,23 @@ from __future__ import annotations
 import asyncio
 import os
 from contextlib import asynccontextmanager
+from pathlib import Path
 from typing import Any
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from starlette.middleware.sessions import SessionMiddleware
 
-from adn_monitor import read_version
+from adn_monitor import read_version, repo_root
 
+from ..plugin_catalog import PluginCatalog
 from .composition import build_monitor_api
 from .runtime import MonitorRuntime
 from .routes.aliases_proxy import router as aliases_router
 from .routes.auth import router as auth_router
 from .routes.config_api import DashboardConfigSource, router as config_router
 from .routes.health import router as health_router
+from .routes.plugins import router as plugins_router
 from .routes.self_service import router as self_service_router
 from .routes.servers_status import router as servers_status_router
 from .routes.ws import router as ws_router
@@ -66,7 +69,11 @@ async def _lifespan(app: FastAPI):
             app.state.monitor_runtime = None
 
 
-def create_app(config: dict[str, Any], config_path: str | None = None) -> FastAPI:
+def create_app(
+    config: dict[str, Any],
+    config_path: str | None = None,
+    plugins_dir: Path | None = None,
+) -> FastAPI:
     """Build the unified monitor HTTP app from ``load_config()`` dict; ``config_path`` lets the dashboard JSON follow YAML edits."""
     app_conf = config.get("APP", {})
     title = config.get("DASHBOARD", {}).get("DASHTITLE", "ADN Monitor")
@@ -78,6 +85,7 @@ def create_app(config: dict[str, Any], config_path: str | None = None) -> FastAP
     )
     app.state.monitor_config = config
     app.state.dashboard_config = DashboardConfigSource(config, config_path)
+    app.state.plugins = PluginCatalog(plugins_dir or repo_root() / "plugins")
     app.state.monitor_api = build_monitor_api(config)
 
     db = config.get("DB") or {}
@@ -105,5 +113,6 @@ def create_app(config: dict[str, Any], config_path: str | None = None) -> FastAP
     app.include_router(servers_status_router)
     app.include_router(auth_router)
     app.include_router(self_service_router)
+    app.include_router(plugins_router)
     app.include_router(ws_router)
     return app

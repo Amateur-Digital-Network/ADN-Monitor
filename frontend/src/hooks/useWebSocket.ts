@@ -69,6 +69,8 @@ const shared = {
   ws: null as WebSocket | null,
   groupRefCount: new Map<WsGroup, number>(),
   subscriptions: new Set<SharedSubscription>(),
+  /** Last message of each opcode, while someone listens to its group. */
+  latest: new Map<string, string>(),
   reconnectTimer: null as ReturnType<typeof setTimeout> | null,
   attempt: 0,
   connectedListeners: new Set<(connected: boolean) => void>(),
@@ -96,8 +98,10 @@ function adjustGroupRefs(groups: WsGroup[], delta: number): WsGroup[] {
     const prev = shared.groupRefCount.get(group) ?? 0;
     const next = prev + delta;
     if (delta > 0 && prev === 0) newlyActive.push(group);
-    if (next <= 0) shared.groupRefCount.delete(group);
-    else shared.groupRefCount.set(group, next);
+    if (next <= 0) {
+      shared.groupRefCount.delete(group);
+      shared.latest.delete(GROUP_OPCODE[group]);
+    } else shared.groupRefCount.set(group, next);
   }
   return newlyActive;
 }
@@ -149,6 +153,7 @@ function connectShared() {
       .then((data) => {
         const opcode = data.slice(0, 1);
         const payload = data.slice(1);
+        shared.latest.set(opcode, payload);
         for (const sub of shared.subscriptions) {
           sub.handler(opcode, payload);
         }
@@ -234,6 +239,19 @@ function parsePayload(opcode: string, payload: string): unknown {
   } catch {
     return payload;
   }
+}
+
+/** Parsed data of one group. The server sends a full snapshot only to the first subscriber, so later ones start with the last one seen. */
+export function subscribeGroup(group: WsGroup, onData: (data: unknown) => void): () => void {
+  const wantOpcode = GROUP_OPCODE[group];
+  if (!wantOpcode) throw new Error(`unknown live data group "${String(group)}"`);
+  const latest = shared.latest.get(wantOpcode);
+  const unsubscribe = subscribeShared([group], (opcode, payload) => {
+    if (opcode === wantOpcode) onData(parsePayload(opcode, payload));
+  });
+  // The log is a stream of lines, not a state: its last line says nothing to a newcomer.
+  if (latest !== undefined && group !== 'log') onData(parsePayload(wantOpcode, latest));
+  return unsubscribe;
 }
 
 export function useWebSocketGroup(group: WsGroup) {

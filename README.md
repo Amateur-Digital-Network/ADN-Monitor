@@ -232,6 +232,12 @@ With **adn-server** (v2) the map needs a server that includes `latitude` /
 `longitude` in its `dashboard_state` report; with the legacy **adn-dmr-server**
 they are already in `CONFIG`.
 
+## Plugins
+
+Add your own pages and panels to the dashboard without editing its files, so updates never overwrite them. See [plugins/README.md](plugins/README.md).
+
+---
+
 ## IPv6 support
 
 To run the whole project over IPv6 (or dual-stack):
